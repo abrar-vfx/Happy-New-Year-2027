@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102d">
+<title>For Mi Reina 💜 | Happy New Year 2027</title>
+<style>
+:root{--ink:#fff8ff;--muted:#e5d9f5;--glass:rgba(255,255,255,.105);--line:rgba(255,255,255,.2);--pink:#ffb9df;--lav:#cbb5ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 15% 15%,#56346e 0,transparent 32%),radial-gradient(circle at 85% 80%,#43275e 0,transparent 35%),linear-gradient(135deg,#100d27,#21143d 55%,#321b48);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.22}to{opacity:.65}}
+.glow{position:fixed;width:230px;height:230px;border-radius:50%;filter:blur(65px);opacity:.23;pointer-events:none;background:#d77dff;top:12%;left:-100px}
+.glow.two{background:#ff9dcf;top:auto;left:auto;right:-100px;bottom:8%}
+main{width:min(760px,92%);margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 26px;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e7d7fa}
+.music{border:1px solid var(--line);background:rgba(255,255,255,.1);color:white;border-radius:30px;padding:10px 15px;font-size:12px;cursor:pointer}
+.progress{height:3px;background:#ffffff24;border-radius:10px;overflow:hidden;margin-bottom:24px}.bar{height:100%;width:10%;background:linear-gradient(90deg,#ffb9df,#cbb5ff);transition:width .35s}
+.card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:28px;padding:clamp(25px,6vw,54px);min-height:390px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 25px 80px #08031366;text-align:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:18px}
+h1{font-size:clamp(34px,7vw,55px);line-height:1.1;margin:0 0 22px;font-weight:normal;text-shadow:0 4px 30px #e4a8ff30}
+p{font-size:clamp(17px,3vw,20px);line-height:1.75;color:var(--muted);margin:8px 0}
+.heart{font-size:34px;margin:12px 0}.names{display:grid;gap:11px;margin:12px auto 0;width:min(100%,460px)}
+.name{padding:12px 15px;border:1px solid #ffffff24;background:#ffffff0d;border-radius:14px;color:#fff0fb;font-size:clamp(17px,3vw,21px);font-style:italic}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.nav{border:1px solid var(--line);background:#ffffff12;color:white;padding:12px 19px;border-radius:25px;font-size:14px;cursor:pointer;transition:.2s}
+.nav.primary{background:linear-gradient(110deg,#c17fc9,#8b72ca);border:0;color:white}.nav:disabled{opacity:.35;cursor:not-allowed}
+.dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.dot{width:7px;height:7px;border-radius:50%;background:#ffffff42}.dot.active{background:#ffc7e5;box-shadow:0 0 10px #ffc7e5}
+.footer{text-align:center;color:#c9b8dc;font:11px Arial,sans-serif;letter-spacing:1px;margin-top:20px}
+@media(max-width:520px){.card{min-height:430px}.top{letter-spacing:1px}.controls{gap:7px}.nav{padding:11px 14px}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow two"></div>
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<main>
+  <div class="top"><span>A little something for you ✦</span><button class="music" id="musicBtn" type="button">♫ Play music</button></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <section class="card" aria-live="polite">
+    <div class="eyebrow" id="chapterNo">Chapter 1 · 10</div>
+    <h1 id="heading">A Tiny New Year Surprise ✨</h1>
+    <div id="content">
+      <p>Some stories begin with a hello.</p><p>And some unexpected hellos quietly become something really special.</p><div class="heart">💜</div>
+    </div>
+  </section>
+  <div class="controls">
+    <button class="nav" id="prev" type="button" disabled>← Back</button>
+    <div class="dots" id="dots" aria-label="Chapter navigation"></div>
+    <button class="nav primary" id="next" type="button">Next chapter →</button>
+  </div>
+  <div class="footer">MADE WITH WARM WISHES · ABRAR ♡ NAUSIN</div>
+</main>
+<script>
+const chapters = [
+ {title:"A Tiny New Year Surprise ✨",body:`<p>Some stories begin with a hello.</p><p>And some unexpected hellos quietly become something really special.</p><div class="heart">💜</div>`},
+ {title:"Where It All Began",body:`<p>It all started with a simple conversation on WhatsApp.</p><p>We didn't know then that a random online hello would turn into so many memories, smiles and conversations.</p><div class="heart">📱✨</div>`},
+ {title:"That First Hello 😅",body:`<p>I still remember my first <b>👋🏻</b>…</p><p>And your reply?</p><p style="font-size:27px;color:#fff">“Why?” 😭😂</p><p>What a beginning, honestly!</p>`},
+ {title:"An Unexpected Friendship",body:`<p>Never really expected a random online conversation to become one of the best parts of my year.</p><p>But here we are — sharing random updates, laughs, songs and little moments from our days.</p><div class="heart">🌷</div>`},
+ {title:"The Little Things",body:`<p>Random updates. Silly talks. Shared songs. Reels. Jokes. And those conversations that make an ordinary day feel a little brighter.</p><p>It's often the little things that turn into the sweetest memories.</p><div class="heart">🎧💫</div>`},
+ {title:"How You Became Special",body:`<p>Somewhere along the way, you became a genuinely special person to me.</p><p>I appreciate your words, your presence and the happiness our conversations bring.</p><p>And if I've ever hurt you, knowingly or unknowingly, I'm truly sorry. I never wanted to make you feel that way. 🥺</p>`},
+ {title:"A Little About NAUSIN 💜",body:`<div class="names"><div class="name">N — Nothing less than special</div><div class="name">A — Always precious</div><div class="name">U — Unique personality</div><div class="name">S — So pretty</div><div class="name">I — Inspiration</div><div class="name">N — Never forgettable</div></div>`},
+ {title:"Who are you to me?",body:`<p>There are so many lovely names I'd love to call you…</p><div class="names"><div class="name">Mi Todo</div><div class="name">Mi Amor</div><div class="name">Mi Cielo</div><div class="name">Mi Reina 👑</div><div class="name">My love</div><div class="name">My world</div><div class="name">The most special person of my life 💝❤️</div></div>`},
+ {title:"A Wish for You 🌙",body:`<p>May 2027 bring you peaceful days, countless reasons to smile, good health, success and beautiful opportunities.</p><p>May Allah bless you, protect you and fill your days with barakah.</p><div class="heart">🤍✨</div>`},
+ {title:"Happy New Year, Mi Reina! 👑",body:`<p>Here's to more laughter, more conversations, more songs and more lovely memories in the year ahead.</p><p>Thank you for being such a beautiful part of my 2026.</p><div class="heart">💜❤️</div><p><b>Alhamdulillah for this year.<br>Inshallah for everything ahead.<br>Bismillah for a new beginning. ❤️</b></p><p style="margin-top:24px">With warm wishes,<br><b style="color:#fff">Abrar</b></p>`}
+];
+let current=0;
+const heading=document.getElementById("heading"),content=document.getElementById("content"),chapterNo=document.getElementById("chapterNo"),bar=document.getElementById("bar"),prev=document.getElementById("prev"),next=document.getElementById("next"),dots=document.getElementById("dots");
+function render(){
+ const c=chapters[current]; heading.textContent=c.title; content.innerHTML=c.body;
+ chapterNo.textContent=`Chapter ${current+1} · ${chapters.length}`;
+ bar.style.width=`${(current+1)/chapters.length*100}%`;
+ prev.disabled=current===0; next.textContent=current===chapters.length-1?"↻ Start again":"Next chapter →";
+ dots.innerHTML=chapters.map((_,i)=>`<span class="dot ${i===current?"active":""}"></span>`).join("");
+}
+prev.addEventListener("click",()=>{if(current>0){current--;render()}});
+next.addEventListener("click",()=>{current=current===chapters.length-1?0:current+1;render()});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&current<chapters.length-1){current++;render()}if(e.key==="ArrowLeft"&&current>0){current--;render()}});
+const music=document.getElementById("bgMusic"),musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+ if(music.paused){try{await music.play();musicBtn.textContent="Ⅱ Pause music"}catch(err){musicBtn.textContent="♫ Tap to play music"}}
+ else{music.pause();musicBtn.textContent="♫ Play music"}
+});
+music.addEventListener("play",()=>musicBtn.textContent="Ⅱ Pause music");
+music.addEventListener("pause",()=>musicBtn.textContent="♫ Play music");
+render();
+</script>
+</body>
+</html>
